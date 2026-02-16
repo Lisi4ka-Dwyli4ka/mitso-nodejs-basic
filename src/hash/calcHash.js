@@ -1,5 +1,19 @@
+import crypto from 'crypto'
+import fs from 'fs/promises'
+
 const calculateHash = async () => {
-    // Write your code here 
+	try {
+		const fileBuffer = await fs.readFile('./files/fileToCalculateHashFor.txt')
+
+		const hashSum = crypto.createHash('sha256').update(fileBuffer).digest('hex')
+
+		console.log(hashSum)
+	} catch (error) {
+		if (error.code === 'ENOENT') {
+			throw new Error('FS operation failed')
+		}
+		throw error
+	}
 };
 
-await calculateHash();
+await calculateHash()
